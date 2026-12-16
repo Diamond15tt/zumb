@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es-CR" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Identidad y SEO -->
+  <title>zumb. — Descubre música por vibra</title>
+  <meta name="description" content="El feed vertical de coros urbanos en Costa Rica y Latinoamérica. Descubre palos en 30 segundos según tu frecuencia." />
+  <meta name="keywords" content="zumb, musica urbana, reggaeton, trap, costa rica, tops cr, descubrimiento musical, pwa" />
+  <meta name="author" content="Zumb Audio" />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Configuración Nativa iOS / Safari PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="zumb." />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Open Graph / Compartir en Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="zumb." />
+  <meta property="og:title" content="zumb. — Descubre música por vibra" />
+  <meta property="og:description" content="Desliza coros de 30 segundos y calibra tu ADN musical." />
+  <meta property="og:locale" content="es_CR" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zumb. — Descubre música por vibra" />
+  <meta name="twitter:description" content="El feed vertical de coros urbanos." />
+
+  <!-- Manifiesto PWA y Apple Touch Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+  <!-- Preconexiones DNS de Baja Latencia (Supabase + YouTube IFrame Pool) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://lfnyoodvxhtmrebpzbzn.supabase.co" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+
+  <!-- Tipografías y Hoja de Estilos Externa -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-theme="oled-dark" data-platform="ios-pwa">
+  <!-- Textura visual ambiental -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       SPRITE MAESTRO DE ICONOS VECTORIALES (32 SÍMBOLOS REUTILIZABLES)
+       ===================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <defs>
+      <symbol id="icon-heart-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </symbol>
+      <symbol id="icon-heart-filled" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="7" y1="17" x2="17" y2="7" />
+        <polyline points="7 7 17 7 17 17" />
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </symbol>
+      <symbol id="icon-skip-next" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 4 15 12 5 20 5 4" />
+        <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="icon-skip-prev" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="19 20 9 12 19 4 19 20" />
+        <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="icon-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </symbol>
+      <symbol id="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+      </symbol>
+      <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+      </symbol>
+      <symbol id="icon-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" />
+        <line x1="13" y1="19" x2="19" y2="13" />
+        <line x1="16" y1="16" x2="20" y2="20" />
+        <line x1="19" y1="21" x2="21" y2="19" />
+        <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" />
+        <line x1="5" y1="14" x2="9" y2="18" />
+        <line x1="7" y1="17" x2="4" y2="20" />
+        <line x1="3" y1="19" x2="5" y2="21" />
+      </symbol>
+      <symbol id="icon-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 6l4 14" />
+        <path d="M12 6v14" />
+        <path d="M8 8v12" />
+        <path d="M4 4v16" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14" />
+        <line x1="4" y1="10" x2="4" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12" y2="3" />
+        <line x1="20" y1="21" x2="20" y2="16" />
+        <line x1="20" y1="12" x2="20" y2="3" />
+        <line x1="1" y1="14" x2="7" y2="14" />
+        <line x1="9" y1="8" x2="15" y2="8" />
+        <line x1="17" y1="16" x2="23" y2="16" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9" />
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </symbol>
+      <symbol id="icon-disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="icon-lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </symbol>
+      <symbol id="icon-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </symbol>
+      <symbol id="icon-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="17 1 21 5 17 9" />
+        <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+        <polyline points="7 23 3 19 7 15" />
+        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+      </symbol>
+      <symbol id="icon-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8" />
+        <line x1="4" y1="20" x2="21" y2="3" />
+        <polyline points="21 16 21 21 16 21" />
+        <line x1="15" y1="15" x2="21" y2="21" />
+        <line x1="4" y1="4" x2="9" y2="9" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+      </symbol>
+      <symbol id="icon-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="1" y1="1" x2="23" y2="23" />
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+        <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <line x1="12" y1="20" x2="12.01" y2="20" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       VISTA 0: PANTALLA DE ARRANQUE Y DIAGNÓSTICO DE CONEXIÓN
+       ===================================================================== -->
+  <main id="view-loader" class="view loader-screen" data-state="booting" aria-busy="true">
+    <div class="loader-pulse" aria-hidden="true"></div>
+    <span class="brand-mark loader-logo">zumb.</span>
+    <p id="loader-status" class="loader-text" role="status" aria-live="polite">Sintonizando frecuencia...</p>
+    <progress id="loader-progress" max="100" value="35" aria-label="Progreso de carga">35%</progress>
+    <div class="loader-actions">
+      <button id="btn-retry-boot" type="button" class="retry-btn hidden">Reintentar conexión</button>
+      <button id="btn-offline-mode" type="button" class="secondary-btn hidden">Entrar con caché local</button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VISTA 1: ONBOARDING DE CALIBRACIÓN DE VIBRA (4 PASOS DECLARATIVOS)
+       ===================================================================== -->
+  <main id="view-onboarding" class="view hidden" aria-labelledby="ob-main-heading">
+    <header class="ob-topbar">
+      <span class="brand-mark">zumb.</span>
+      <ol class="ob-progress-dots" aria-label="Progreso de calibración">
+        <li class="ob-dot done" data-step-dot="1">Paso 1</li>
+        <li class="ob-dot" data-step-dot="2">Paso 2</li>
+        <li class="ob-dot" data-step-dot="3">Paso 3</li>
+        <li class="ob-dot" data-step-dot="4">Paso 4</li>
+      </ol>
+      <button id="btn-skip-onboarding" type="button" class="user-pill">Saltar</button>
+    </header>
+
+    <form id="onboarding-form" class="onboarding-card" novalidate>
+      <h1 id="ob-main-heading" class="visually-hidden">Calibración inicial de gustos musicales</h1>
+
+      <!-- PASO 1: EL ESCENARIO -->
+      <fieldset class="ob-step-panel" data-step="1">
+        <legend class="ob-step">01 / 04 · El Escenario</legend>
+        <h2 class="ob-question">Viernes 11:30 PM, vas en el carro con los compas. ¿Qué pide el cuerpo?</h2>
+        <div class="ob-options" role="radiogroup">
+          <label class="ob-btn">
+            <input type="radio" name="ob_q1" value="perreo" data-weights='{"perreo":30,"trap":5,"melodico":-10,"chill":-15}' />
+            <span>Perreo pesado pal’ piso</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q1" value="trap" data-weights='{"trap":30,"perreo":5,"melodico":-10,"chill":-15}' />
+            <span>Fronteo y trap callejero</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q1" value="melodico" data-weights='{"melodico":30,"perreo":5,"trap":-10,"chill":5}' />
+            <span>Pa’ cantar a todo pulmón (Despecho)</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q1" value="chill" data-weights='{"chill":30,"melodico":10,"perreo":-10,"trap":-20}' />
+            <span>Modo chill, playa y birra</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- PASO 2: TEXTURA SONORA -->
+      <fieldset class="ob-step-panel hidden" data-step="2">
+        <legend class="ob-step">02 / 04 · Textura Sonora</legend>
+        <h2 class="ob-question">Sin ver quién canta: ¿qué vibra te engancha en los primeros 5 segundos?</h2>
+        <div class="ob-options" role="radiogroup">
+          <label class="ob-btn">
+            <input type="radio" name="ob_q2" value="dembow" data-weights='{"perreo":20,"mainstream":10}' />
+            <span>Dembow clásico que te hace mover la cabeza solo</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q2" value="piano" data-weights='{"melodico":20,"trap":10}' />
+            <span>Un piano triste antes de que rompa el bajo</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q2" value="808" data-weights='{"trap":25,"perreo":5}' />
+            <span>808 agresivo y barras sin filtro</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q2" value="afro" data-weights='{"chill":22,"melodico":12}' />
+            <span>Afrobeat / Dancehall suave con guitarra limpia</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- PASO 3: NIVEL DE CALLE -->
+      <fieldset class="ob-step-panel hidden" data-step="3">
+        <legend class="ob-step">03 / 04 · Nivel de Calle</legend>
+        <h2 class="ob-question">¿Cómo armamos tu rotación diaria?</h2>
+        <div class="ob-options" role="radiogroup">
+          <label class="ob-btn">
+            <input type="radio" name="ob_q3" value="hits" data-weights='{"mainstream":25}' />
+            <span>Lo que está pegado ahorita en los Tops</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q3" value="underground" data-weights='{"mainstream":-25}' />
+            <span>Lados B, joyas underground y palos viejos</span>
+          </label>
+          <label class="ob-btn">
+            <input type="radio" name="ob_q3" value="balanced" data-weights='{"mainstream":5}' />
+            <span>Mitad hits del momento, mitad joyitas ocultas</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- PASO 4: ESCENA LOCAL Y REGIONES -->
+      <fieldset class="ob-step-panel hidden" data-step="4">
+        <legend class="ob-step">04 / 04 · Radar Regional</legend>
+        <h2 class="ob-question">¿Qué escenas quieres sentir más fuerte en tu feed?</h2>
+        <div class="ob-options" role="group">
+          <label class="ob-btn">
+            <input type="checkbox" name="ob_regions" value="cr" checked />
+            <span>Costa Rica (Escena local &amp; Limón / GAM)</span>
+          </label>
+          <label class="ob-btn">
+            <input type="checkbox" name="ob_regions" value="pr" checked />
+            <span>Puerto Rico (La cuna del movimiento)</span>
+          </label>
+          <label class="ob-btn">
+            <input type="checkbox" name="ob_regions" value="co" checked />
+            <span>Colombia (Medallo &amp; Cali)</span>
+          </label>
+          <label class="ob-btn">
+            <input type="checkbox" name="ob_regions" value="cl_ar" />
+            <span>Chile &amp; Argentina (Trap / RKT / Plugg)</span>
+          </label>
+        </div>
+        <footer class="ob-footer">
+          <button type="submit" id="btn-finish-onboarding" class="unlock-btn">
+            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <span>Activar mi frecuencia</span>
+          </button>
+        </footer>
+      </fieldset>
+    </form>
+  </main>
+
+  <!-- =====================================================================
+       VISTA 2: FEED VERTICAL PRINCIPAL (PARA TI / TOPS CR / CALLE NUEVA)
+       ===================================================================== -->
+  <main id="view-feed" class="view hidden" aria-label="Reproductor vertical de descubrimiento">
+    <header class="top-bar">
+      <span class="brand-mark">zumb.</span>
+
+      <nav class="feed-tabs" role="tablist" aria-label="Canales del feed">
+        <button id="tab-for-you" class="tab active" type="button" role="tab" aria-selected="true" data-feed="for-you">Para ti</button>
+        <button id="tab-tops-cr" class="tab" type="button" role="tab" aria-selected="false" data-feed="tops">Tops CR</button>
+        <button id="tab-fresh" class="tab" type="button" role="tab" aria-selected="false" data-feed="fresh">Calle Nueva</button>
+      </nav>
+
+      <button id="user-badge" class="user-pill" type="button" aria-haspopup="dialog" aria-controls="dialog-profile-dna">
+        <svg width="14" height="14" aria-hidden="true"><use href="#icon-user"></use></svg>
+        <span id="user-badge-handle">@zumb</span>
+      </button>
+    </header>
+
+    <!-- Filtros rápidos de vibra flotantes -->
+    <div class="mood-ribbon" role="toolbar" aria-label="Filtrar feed por vibra">
+      <button type="button" class="mood-chip active" data-mood="all">Todo</button>
+      <button type="button" class="mood-chip" data-mood="perreo">Perreo</button>
+      <button type="button" class="mood-chip" data-mood="trap">Trap</button>
+      <button type="button" class="mood-chip" data-mood="melodico">Melódico</button>
+      <button type="button" class="mood-chip" data-mood="chill">Chill</button>
+    </div>
+
+    <!-- Escudo de desbloqueo de audio obligatorio para iOS Safari -->
+    <div id="sound-gate" class="sound-gate" role="region" aria-label="Activación de sonido">
+      <div class="sound-gate-card">
+        <svg width="36" height="36" aria-hidden="true"><use href="#icon-volume-on"></use></svg>
+        <h2>Sube el volumen</h2>
+        <p>Toca una vez para desbloquear el motor de audio de 30 segundos en tu dispositivo.</p>
+        <button id="btn-unlock-audio" type="button" class="unlock-btn">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-play"></use></svg>
+          <span>Tocar para activar sonido</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor Snap Vertical de Canciones + Centinela de Paginación Infinita -->
+    <section id="feed-container" class="snap-feed" aria-live="polite" aria-label="Lista vertical de coros">
+      <div id="feed-sentinel" class="feed-sentinel" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       VISTA 3: EXPLORADOR & RADAR MUSICAL DE COSTA RICA
+       ===================================================================== -->
+  <main id="view-explore" class="view hidden" aria-labelledby="explore-heading">
+    <header class="view-header">
+      <div>
+        <span class="section-kicker">Radar Urbano · Costa Rica</span>
+        <h1 id="explore-heading" class="view-title">Explorar</h1>
+      </div>
+      <button type="button" class="icon-circle-btn" data-open-dialog="dialog-profile-dna" aria-label="Ajustar algoritmo">
+        <svg width="20" height="20"><use href="#icon-sliders"></use></svg>
+      </button>
+    </header>
+
+    <div class="view-scroll-body">
+      <!-- Buscador en tiempo real -->
+      <section class="search-section" aria-label="Buscar canciones o artistas">
+        <form id="explore-search-form" role="search">
+          <label for="explore-search-input" class="visually-hidden">Buscar artista, canción o vibra</label>
+          <div class="search-input-wrap">
+            <svg width="18" height="18" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input
+              id="explore-search-input"
+              type="search"
+              list="zumb-search-suggestions"
+              placeholder="Artista, coro, productor o vibra..."
+              autocomplete="off"
+            />
+            <button id="btn-clear-search" type="button" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
+              <svg width="16" height="16"><use href="#icon-close"></use></svg>
+            </button>
+          </div>
+          <datalist id="zumb-search-suggestions">
+            <option value="Bad Bunny"></option>
+            <option value="Feid"></option>
+            <option value="Mora"></option>
+            <option value="Rauw Alejandro"></option>
+            <option value="Young Miko"></option>
+            <option value="Dei V"></option>
+            <option value="Omar Courtz"></option>
+            <option value="Myke Towers"></option>
+            <option value="Karol G"></option>
+            <option value="Limón Dancehall"></option>
+          </datalist>
+        </form>
+
+        <!-- Resultados dinámicos de búsqueda -->
+        <div id="explore-search-results" class="track-list-stack hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- Escenarios / Estados de ánimo -->
+      <section class="explore-block" aria-labelledby="moods-grid-title">
+        <div class="block-header">
+          <h2 id="moods-grid-title">Elige tu escenario</h2>
+          <span class="block-meta">Mixes de 30s</span>
+        </div>
+        <div class="moods-grid">
+          <button type="button" class="scenario-card" data-scenario="carro">
+            <svg width="22" height="22"><use href="#icon-bolt"></use></svg>
+            <strong>Modo Carro</strong>
+            <span>Bajos pesados pa’ la pista</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="previa">
+            <svg width="22" height="22"><use href="#icon-flame"></use></svg>
+            <strong>La Previa</strong>
+            <span>Perreo encendido sin pausa</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="despecho">
+            <svg width="22" height="22"><use href="#icon-heart-filled"></use></svg>
+            <strong>Despecho Nocturno</strong>
+            <span>Coros pa’ cantar a gritos</span>
+          </button>
+          <button type="button" class="scenario-card" data-scenario="playa">
+            <svg width="22" height="22"><use href="#icon-compass"></use></svg>
+            <strong>Caribe &amp; Playa</strong>
+            <span>Afrobeat, dancehall y chill</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Radar por Provincias de Costa Rica -->
+      <section class="explore-block" aria-labelledby="cr-radar-title">
+        <div class="block-header">
+          <h2 id="cr-radar-title">Lo que suena en CR hoy</h2>
+          <span class="block-meta">En vivo</span>
+        </div>
+        <div class="province-pills" role="tablist" aria-label="Filtrar por provincia de Costa Rica">
+          <button type="button" class="province-pill active" data-province="all">Todo el país</button>
+          <button type="button" class="province-pill" data-province="Limón">Limón</button>
+          <button type="button" class="province-pill" data-province="San José">San José</button>
+          <button type="button" class="province-pill" data-province="Alajuela">Alajuela</button>
+          <button type="button" class="province-pill" data-province="Guanacaste">Guanacaste</button>
+          <button type="button" class="province-pill" data-province="Heredia">Heredia</button>
+          <button type="button" class="province-pill" data-province="Cartago">Cartago</button>
+          <button type="button" class="province-pill" data-province="Puntarenas">Puntarenas</button>
+        </div>
+        <ol id="cr-trending-list" class="ranked-track-list" aria-label="Top canciones en Costa Rica"></ol>
+      </section>
+
+      <!-- Artistas en ascenso -->
+      <section class="explore-block" aria-labelledby="rising-artists-title">
+        <div class="block-header">
+          <h2 id="rising-artists-title">Artistas en rotación</h2>
+          <span class="block-meta">Toca para filtrar</span>
+        </div>
+        <div id="explore-artists-row" class="artists-scroller" role="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VISTA 4: BLIND BATTLE (DUELO DE COROS A CIEGAS)
+       ===================================================================== -->
+  <main id="view-battle" class="view hidden" aria-labelledby="battle-heading">
+    <header class="view-header">
+      <div>
+        <span class="section-kicker">Calibración x2 · Sin prejuicios</span>
+        <h1 id="battle-heading" class="view-title">Duelo de Coros</h1>
+      </div>
+      <div class="streak-badge" aria-label="Racha de duelos jugados">
+        <svg width="16" height="16"><use href="#icon-flame"></use></svg>
+        <span id="battle-streak-count">0</span>
+      </div>
+    </header>
+
+    <section class="battle-arena" aria-label="Comparación de dos pistas anónimas">
+      <p class="battle-instruction">
+        Escucha ambos coros ocultos sin ver el artista. Elige cuál tiene mejor vibra para disparar tu algoritmo.
+      </p>
+
+      <!-- Contendiente A -->
+      <article id="battle-card-a" class="battle-contender" data-slot="A">
+        <div class="battle-contender-top">
+          <span class="contender-tag">Coro A · Oculto</span>
+          <span id="battle-bpm-a" class="contender-meta">94 BPM</span>
+        </div>
+
+        <div class="battle-mystery-cover">
+          <img id="battle-img-a" src="" alt="Carátula revelada del Coro A" class="hidden" />
+          <div id="battle-mask-a" class="mystery-mask">
+            <svg width="32" height="32"><use href="#icon-disc"></use></svg>
+            <span>Identidad oculta</span>
+          </div>
+        </div>
+
+        <div id="battle-reveal-a" class="battle-reveal-info hidden">
+          <h2 id="battle-title-a">Título A</h2>
+          <p id="battle-artist-a">Artista A</p>
+        </div>
+
+        <div class="battle-controls">
+          <button id="btn-play-battle-a" type="button" class="battle-play-btn" data-slot="A">
+            <svg width="18" height="18"><use href="#icon-play"></use></svg>
+            <span>Escuchar Coro A</span>
+          </button>
+          <button id="btn-vote-battle-a" type="button" class="battle-vote-btn" data-slot="A">
+            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <span>Gana el A</span>
+          </button>
+        </div>
+
+        <meter id="battle-meter-a" class="battle-result-meter hidden" min="0" max="100" value="50">50%</meter>
+      </article>
+
+      <div class="battle-vs-divider" aria-hidden="true">VS</div>
+
+      <!-- Contendiente B -->
+      <article id="battle-card-b" class="battle-contender" data-slot="B">
+        <div class="battle-contender-top">
+          <span class="contender-tag">Coro B · Oculto</span>
+          <span id="battle-bpm-b" class="contender-meta">98 BPM</span>
+        </div>
+
+        <div class="battle-mystery-cover">
+          <img id="battle-img-b" src="" alt="Carátula revelada del Coro B" class="hidden" />
+          <div id="battle-mask-b" class="mystery-mask">
+            <svg width="32" height="32"><use href="#icon-disc"></use></svg>
+            <span>Identidad oculta</span>
+          </div>
+        </div>
+
+        <div id="battle-reveal-b" class="battle-reveal-info hidden">
+          <h2 id="battle-title-b">Título B</h2>
+          <p id="battle-artist-b">Artista B</p>
+        </div>
+
+        <div class="battle-controls">
+          <button id="btn-play-battle-b" type="button" class="battle-play-btn" data-slot="B">
+            <svg width="18" height="18"><use href="#icon-play"></use></svg>
+            <span>Escuchar Coro B</span>
+          </button>
+          <button id="btn-vote-battle-b" type="button" class="battle-vote-btn" data-slot="B">
+            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <span>Gana el B</span>
+          </button>
+        </div>
+
+        <meter id="battle-meter-b" class="battle-result-meter hidden" min="0" max="100" value="50">50%</meter>
+      </article>
+
+      <footer class="battle-footer">
+        <button id="btn-next-battle" type="button" class="secondary-btn">
+          <svg width="18" height="18"><use href="#icon-shuffle"></use></svg>
+          <span>Siguiente duelo</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       VISTA 5: MI BÓVEDA (GUARDADOS, LIKES, HISTORIAL Y PLAYLISTS)
+       ===================================================================== -->
+  <main id="view-library" class="view hidden" aria-labelledby="library-heading">
+    <header class="view-header">
+      <div>
+        <span class="section-kicker" id="library-user-handle">@zumb</span>
+        <h1 id="library-heading" class="view-title">Mi Bóveda</h1>
+      </div>
+      <button type="button" class="icon-circle-btn" data-open-dialog="dialog-playlist-creator" aria-label="Crear nueva playlist">
+        <svg width="20" height="20"><use href="#icon-plus"></use></svg>
+      </button>
+    </header>
+
+    <!-- Resumen numérico de actividad -->
+    <section class="library-stats-bar" aria-label="Estadísticas de tu bóveda">
+      <div class="stat-box">
+        <strong id="stat-likes-count">0</strong>
+        <span>Me gusta</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-saved-count">0</strong>
+        <span>Guardados</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-top-vibe">Perreo</strong>
+        <span>Vibra Top</span>
+      </div>
+    </section>
+
+    <!-- Sub-pestañas de la bóveda -->
+    <nav class="library-tabs" role="tablist" aria-label="Secciones de biblioteca">
+      <button type="button" class="lib-tab active" role="tab" aria-selected="true" data-lib-tab="saved">Guardados</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="likes">Me gusta</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="playlists">Playlists</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="history">Historial</button>
+    </nav>
+
+    <div class="view-scroll-body">
+      <!-- Panel: Canciones Guardadas -->
+      <section id="lib-panel-saved" class="lib-panel" role="tabpanel">
+        <div class="panel-toolbar">
+          <button id="btn-play-all-saved" type="button" class="pill-action-btn">
+            <svg width="16" height="16"><use href="#icon-play"></use></svg>
+            <span>Reproducir rotación</span>
+          </button>
+          <button id="btn-export-saved" type="button" class="pill-action-btn">
+            <svg width="16" height="16"><use href="#icon-share"></use></svg>
+            <span>Compartir lista</span>
+          </button>
+        </div>
+        <ul id="library-saved-list" class="track-list-stack"></ul>
+        <div id="empty-saved-state" class="empty-state">
+          <svg width="40" height="40"><use href="#icon-disc"></use></svg>
+          <h3>Tu bóveda está vacía</h3>
+          <p>Toca el botón <strong>+</strong> en el feed para guardar los coros que no quieres perder.</p>
+        </div>
+      </section>
+
+      <!-- Panel: Me gusta -->
+      <section id="lib-panel-likes" class="lib-panel hidden" role="tabpanel">
+        <ul id="library-likes-list" class="track-list-stack"></ul>
+        <div id="empty-likes-state" class="empty-state">
+          <svg width="40" height="40"><use href="#icon-heart-outline"></use></svg>
+          <h3>Aún sin likes</h3>
+          <p>Dale doble toque a cualquier carátula en el feed para entrenar tu perfil.</p>
+        </div>
+      </section>
+
+      <!-- Panel: Playlists -->
+      <section id="lib-panel-playlists" class="lib-panel hidden" role="tabpanel">
+        <div id="library-playlists-grid" class="playlists-grid"></div>
+        <div id="empty-playlists-state" class="empty-state">
+          <svg width="40" height="40"><use href="#icon-library"></use></svg>
+          <h3>Crea tu primera playlist</h3>
+          <p>Agrupa tus descubrimientos por fiesta, carro o entrenamiento.</p>
+          <button type="button" class="secondary-btn" data-open-dialog="dialog-playlist-creator">Nueva playlist</button>
+        </div>
+      </section>
+
+      <!-- Panel: Historial -->
+      <section id="lib-panel-history" class="lib-panel hidden" role="tabpanel">
+        <div class="panel-toolbar">
+          <span class="block-meta">Últimos 50 coros escuchados</span>
+          <button id="btn-clear-history" type="button" class="pill-action-btn">
+            <svg width="16" height="16"><use href="#icon-trash"></use></svg>
+            <span>Limpiar</span>
+          </button>
+        </div>
+        <ul id="library-history-list" class="track-list-stack"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       BARRA DE NAVEGACIÓN INFERIOR PERSISTENTE (APP SHELL)
+       ===================================================================== -->
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navegación principal">
+    <button type="button" class="nav-item active" data-nav-view="view-feed" aria-current="page">
+      <svg width="22" height="22"><use href="#icon-flame"></use></svg>
+      <span>Feed</span>
+    </button>
+    <button type="button" class="nav-item" data-nav-view="view-explore">
+      <svg width="22" height="22"><use href="#icon-compass"></use></svg>
+      <span>Explorar</span>
+    </button>
+    <button type="button" class="nav-item" data-nav-view="view-battle">
+      <svg width="22" height="22"><use href="#icon-swords"></use></svg>
+      <span>Duelo</span>
+    </button>
+    <button type="button" class="nav-item" data-nav-view="view-library">
+      <svg width="22" height="22"><use href="#icon-library"></use></svg>
+      <span>Bóveda</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       DIALOG 1: REPRODUCTOR EXPANDIDO (SCRUBBER, LETRA SINCRONIZADA Y CRÉDITOS)
+       ===================================================================== -->
+  <dialog id="dialog-now-playing" class="native-sheet-dialog" aria-labelledby="np-title">
+    <div class="dialog-surface">
+      <header class="dialog-topbar">
+        <button type="button" class="icon-circle-btn" data-close-dialog="dialog-now-playing" aria-label="Minimizar reproductor">
+          <svg width="20" height="20"><use href="#icon-chevron-down"></use></svg>
+        </button>
+        <div class="dialog-context-label">
+          <span class="section-kicker">Sonando desde</span>
+          <strong id="np-source-channel">Para ti</strong>
+        </div>
+        <button type="button" class="icon-circle-btn" data-open-dialog="dialog-share-card" aria-label="Compartir canción">
+          <svg width="20" height="20"><use href="#icon-share"></use></svg>
+        </button>
+      </header>
+
+      <!-- Portada de alta resolución -->
+      <figure class="np-artwork-frame">
+        <img id="np-artwork" src="" alt="Portada de la canción actual" width="320" height="320" />
+        <figcaption id="np-hook-window" class="hook-badge">
+          <svg width="14" height="14"><use href="#icon-bolt"></use></svg>
+          <span>Coro · 0:45 – 1:15</span>
+        </figcaption>
+      </figure>
+
+      <!-- Título, artista y acciones rápidas -->
+      <section class="np-track-header" aria-label="Detalles de la canción">
+        <div class="np-titles">
+          <h2 id="np-title">Título de la canción</h2>
+          <p id="np-artist">Artista principal</p>
+        </div>
+        <div class="np-quick-btns">
+          <button id="np-btn-like" type="button" class="action-btn" aria-label="Me gusta">
+            <svg width="20" height="20"><use href="#icon-heart-outline"></use></svg>
+          </button>
+          <button id="np-btn-save" type="button" class="action-btn" aria-label="Guardar en bóveda">
+            <svg width="20" height="20"><use href="#icon-plus"></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Barra de progreso interactiva (Scrubber) -->
+      <section class="np-scrubber-box" aria-label="Control de tiempo del clip">
+        <label for="np-scrubber" class="visually-hidden">Posición de reproducción en segundos</label>
+        <input id="np-scrubber" type="range" min="0" max="30" value="0" step="0.1" />
+        <div class="np-time-row">
+          <output id="np-time-current" for="np-scrubber">0:00</output>
+          <span id="np-loop-status">Bucle de coro activo</span>
+          <time id="np-time-total">0:30</time>
+        </div>
+      </section>
+
+      <!-- Controles principales de transporte -->
+      <section class="np-transport-controls" aria-label="Controles de reproducción">
+        <button id="np-btn-loop-mode" type="button" class="icon-circle-btn active" aria-pressed="true" aria-label="Alternar bucle de coro">
+          <svg width="20" height="20"><use href="#icon-repeat"></use></svg>
+        </button>
+        <button id="np-btn-prev" type="button" class="icon-circle-btn" aria-label="Canción anterior">
+          <svg width="22" height="22"><use href="#icon-skip-prev"></use></svg>
+        </button>
+        <button id="np-btn-play-pause" type="button" class="np-main-play-btn" aria-label="Reproducir o pausar">
+          <svg width="26" height="26"><use href="#icon-pause"></use></svg>
+        </button>
+        <button id="np-btn-next" type="button" class="icon-circle-btn" aria-label="Siguiente canción">
+          <svg width="22" height="22"><use href="#icon-skip-next"></use></svg>
+        </button>
+        <button id="np-btn-mute" type="button" class="icon-circle-btn" aria-label="Silenciar sonido">
+          <svg width="20" height="20"><use href="#icon-volume-on"></use></svg>
+        </button>
+      </section>
+
+      <!-- Letra destacada del coro -->
+      <section class="np-lyrics-card" aria-labelledby="np-lyrics-heading">
+        <header class="block-header">
+          <h3 id="np-lyrics-heading">
+            <svg width="16" height="16"><use href="#icon-lyrics"></use></svg>
+            <span>Letra del coro</span>
+          </h3>
+          <span class="block-meta">Sincronizada</span>
+        </header>
+        <ol id="np-lyrics-list" class="lyrics-lines">
+          <li class="lyric-line active">Sintonizando letra del fragmento...</li>
+        </ol>
+      </section>
+
+      <!-- Ficha técnica y ADN de la pista -->
+      <section class="np-credits-card" aria-labelledby="np-credits-heading">
+        <h3 id="np-credits-heading">Ficha de pista</h3>
+        <dl class="credits-grid">
+          <div class="credit-item">
+            <dt>Vibra dominante</dt>
+            <dd id="np-meta-vibe">Perreo</dd>
+          </div>
+          <div class="credit-item">
+            <dt>Tempo</dt>
+            <dd id="np-meta-bpm">94 BPM</dd>
+          </div>
+          <div class="credit-item">
+            <dt>Escena</dt>
+            <dd id="np-meta-region">Urbano Latino</dd>
+          </div>
+          <div class="credit-item">
+            <dt>Índice de pegada</dt>
+            <dd>
+              <meter id="np-meta-popularity" min="0" max="100" low="40" high="80" optimum="95" value="88">88%</meter>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Enlaces externos a plataformas completas -->
+      <footer class="np-external-links">
+        <a id="np-link-ytmusic" href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+          <svg width="16" height="16"><use href="#icon-external"></use></svg>
+          <span>Abrir completa en YouTube Music</span>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       DIALOG 2: ADN MUSICAL DEL USUARIO Y CALIBRACIÓN FINA
+       ===================================================================== -->
+  <dialog id="dialog-profile-dna" class="native-sheet-dialog" aria-labelledby="dna-dialog-title">
+    <div class="dialog-surface">
+      <header class="dialog-topbar">
+        <div>
+          <span class="section-kicker">Tu Frecuencia en Vivo</span>
+          <h2 id="dna-dialog-title" class="sheet-title">@zumb</h2>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-dialog="dialog-profile-dna" aria-label="Cerrar perfil">
+          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <!-- Edición rápida de alias -->
+      <form id="form-update-handle" class="handle-edit-form">
+        <label for="input-user-handle" class="section-kicker">Tu alias en Zumb</label>
+        <div class="handle-input-row">
+          <input id="input-user-handle" type="text" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="zumb_8404" required />
+          <button type="submit" class="pill-action-btn">Guardar</button>
+        </div>
+      </form>
+
+      <!-- Barras de vector de gustos -->
+      <section class="dna-meters-section" aria-label="Porcentajes de afinidad por género">
+        <div class="taste-row">
+          <div class="taste-label-row">
+            <label for="meter-perreo">Perreo &amp; Dembow</label>
+            <output id="val-perreo">50%</output>
+          </div>
+          <meter id="meter-perreo" min="0" max="100" value="50">50%</meter>
+        </div>
+
+        <div class="taste-row">
+          <div class="taste-label-row">
+            <label for="meter-trap">Trap &amp; Fronteo</label>
+            <output id="val-trap">50%</output>
+          </div>
+          <meter id="meter-trap" min="0" max="100" value="50">50%</meter>
+        </div>
+
+        <div class="taste-row">
+          <div class="taste-label-row">
+            <label for="meter-melodico">Melódico &amp; Despecho</label>
+            <output id="val-melodico">50%</output>
+          </div>
+          <meter id="meter-melodico" min="0" max="100" value="50">50%</meter>
+        </div>
+
+        <div class="taste-row">
+          <div class="taste-label-row">
+            <label for="meter-chill">Chill, Caribe &amp; Afro</label>
+            <output id="val-chill">50%</output>
+          </div>
+          <meter id="meter-chill" min="0" max="100" value="50">50%</meter>
+        </div>
+
+        <div class="taste-row">
+          <div class="taste-label-row">
+            <label for="meter-mainstream">Nivel Mainstream vs. Lados B</label>
+            <output id="val-mainstream">50%</output>
+          </div>
+          <meter id="meter-mainstream" min="0" max="100" value="50">50%</meter>
+        </div>
+      </section>
+
+      <!-- Acciones de cuenta, algoritmo y caché local (IndexedDB) -->
+      <footer class="sheet-actions">
+        <button id="btn-recalibrate" type="button" class="secondary-btn">
+          <svg width="18" height="18"><use href="#icon-sliders"></use></svg>
+          <span>Recalibrar encuesta de 4 pasos</span>
+        </button>
+        <button id="btn-clear-local-cache" type="button" class="secondary-btn">
+          <svg width="18" height="18"><use href="#icon-trash"></use></svg>
+          <span>Limpiar caché local (IndexedDB)</span>
+        </button>
+        <button type="button" class="secondary-btn" data-open-dialog="dialog-auth-link">
+          <svg width="18" height="18"><use href="#icon-sparkles"></use></svg>
+          <span>Respaldar cuenta (Spotify / Apple)</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       DIALOG 3: TARJETA VISUAL 9:16 PARA COMPARTIR EN STORIES
+       ===================================================================== -->
+  <dialog id="dialog-share-card" class="native-sheet-dialog" aria-labelledby="share-dialog-title">
+    <div class="dialog-surface">
+      <header class="dialog-topbar">
+        <div>
+          <span class="section-kicker">Exportar Tarjeta</span>
+          <h2 id="share-dialog-title" class="sheet-title">Compartir Vibra</h2>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-dialog="dialog-share-card" aria-label="Cerrar ventana de compartir">
+          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <!-- Vista previa de la tarjeta 9:16 -->
+      <article id="story-preview-card" class="story-card-canvas" data-card-skin="oled">
+        <header class="story-card-head">
+          <span class="brand-mark">zumb.</span>
+          <span class="hook-badge">CORO · 30S</span>
+        </header>
+
+        <figure class="story-card-art">
+          <img id="share-card-img" src="" alt="Carátula para compartir" width="240" height="240" />
+        </figure>
+
+        <div class="story-card-info">
+          <h3 id="share-card-title">Nombre del tema</h3>
+          <p id="share-card-artist">Artista</p>
+        </div>
+
+        <footer class="story-card-foot">
+          <span id="share-card-user">Descubierto por @zumb</span>
+          <svg width="24" height="24" aria-hidden="true"><use href="#icon-qr"></use></svg>
+        </footer>
+      </article>
+
+      <!-- Selector de acabado visual de la tarjeta -->
+      <div class="skin-selector" role="radiogroup" aria-label="Estilo de tarjeta">
+        <button type="button" class="mood-chip active" data-skin="oled">OLED Dark</button>
+        <button type="button" class="mood-chip" data-skin="fire">Fuego Rojo</button>
+        <button type="button" class="mood-chip" data-skin="caribe">Caribe Sol</button>
+      </div>
+
+      <footer class="sheet-actions">
+        <button id="btn-native-share" type="button" class="unlock-btn">
+          <svg width="18" height="18"><use href="#icon-share"></use></svg>
+          <span>Enviar por WhatsApp / Stories</span>
+        </button>
+        <button id="btn-copy-track-link" type="button" class="secondary-btn">
+          <svg width="18" height="18"><use href="#icon-download"></use></svg>
+          <span>Copiar enlace directo</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       DIALOG 4: CREADOR DE PLAYLISTS PERSONALIZADAS
+       ===================================================================== -->
+  <dialog id="dialog-playlist-creator" class="native-sheet-dialog" aria-labelledby="pl-creator-title">
+    <div class="dialog-surface">
+      <header class="dialog-topbar">
+        <div>
+          <span class="section-kicker">Mi Bóveda</span>
+          <h2 id="pl-creator-title" class="sheet-title">Nueva Playlist</h2>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-dialog="dialog-playlist-creator" aria-label="Cerrar creador">
+          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <form id="form-create-playlist" class="playlist-form">
+        <div class="form-field">
+          <label for="pl-name-input">Nombre de la lista</label>
+          <input id="pl-name-input" type="text" maxlength="40" placeholder="Ej: Ruta 32 de noche..." required />
+        </div>
+
+        <div class="form-field">
+          <label for="pl-vibe-select">Vibra principal</label>
+          <select id="pl-vibe-select">
+            <option value="perreo">Perreo &amp; Fiesta</option>
+            <option value="trap">Trap &amp; Calle</option>
+            <option value="melodico">Despecho &amp; Coros</option>
+            <option value="chill">Playa &amp; Chill</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="checkbox-row">
+            <input id="pl-autofill-saved" type="checkbox" checked />
+            <span>Incluir automáticamente mis canciones guardadas de esta vibra</span>
+          </label>
+        </div>
+
+        <button type="submit" class="unlock-btn">
+          <svg width="18" height="18"><use href="#icon-plus"></use></svg>
+          <span>Crear playlist</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       DIALOG 5: VINCULACIÓN DE CUENTA (SPOTIFY / APPLE / CORREO)
+       ===================================================================== -->
+  <dialog id="dialog-auth-link" class="native-sheet-dialog" aria-labelledby="auth-link-title">
+    <div class="dialog-surface">
+      <header class="dialog-topbar">
+        <div>
+          <span class="section-kicker">Sincronización en la nube</span>
+          <h2 id="auth-link-title" class="sheet-title">Guarda tu progreso</h2>
+        </div>
+        <button type="button" class="icon-circle-btn" data-close-dialog="dialog-auth-link" aria-label="Cerrar">
+          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <p class="dialog-description">
+        Ahora mismo estás navegando con tu sesión anónima local. Vincula una cuenta cuando subas Zumb a producción para conservar tus likes y vector de gustos en cualquier dispositivo.
+      </p>
+
+      <div class="auth-providers-stack">
+        <button id="btn-link-spotify" type="button" class="secondary-btn" data-provider="spotify">
+          <span>Continuar con Spotify</span>
+        </button>
+        <button id="btn-link-apple" type="button" class="secondary-btn" data-provider="apple">
+          <span>Continuar con Apple</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       PLANTILLAS DECLARATIVAS (<template>) PARA RENDERIZADO SIN STRINGS
+       ===================================================================== -->
+
+  <!-- Plantilla 1: Diapositiva vertical del Feed -->
+  <template id="tpl-feed-slide">
+    <article class="track-slide">
+      <div class="artwork-stage" role="button" tabindex="0" aria-label="Tocar para pausar o doble toque para dar me gusta">
+        <img class="slide-cover-img" src="" alt="" loading="lazy" />
+        <div class="pause-indicator" aria-hidden="true">
+          <svg width="36" height="36"><use href="#icon-pause"></use></svg>
+        </div>
+      </div>
+
+      <div class="double-tap-heart" aria-hidden="true">
+        <svg width="76" height="76"><use href="#icon-heart-filled"></use></svg>
+      </div>
+
+      <div class="track-meta">
+        <button type="button" class="hook-badge btn-open-now-playing" aria-label="Abrir reproductor detallado">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="hook-duration-label">Coro · 30s</span>
+        </button>
+        <h2 class="track-title"></h2>
+        <p class="track-artist"></p>
+        <div class="clip-progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="clip-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="side-actions">
+        <button type="button" class="action-btn btn-like" aria-label="Me gusta">
+          <svg width="22" height="22"><use href="#icon-heart-filled"></use></svg>
+        </button>
+        <button type="button" class="action-btn btn-save" aria-label="Guardar en bóveda">
+          <svg width="22" height="22"><use href="#icon-plus"></use></svg>
+        </button>
+        <button type="button" class="action-btn btn-share-slide" aria-label="Compartir canción">
+          <svg width="20" height="20"><use href="#icon-share"></use></svg>
+        </button>
+        <button type="button" class="action-btn btn-full" aria-label="Escuchar canción completa">
+          <svg width="20" height="20"><use href="#icon-external"></use></svg>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Plantilla 2: Fila compacta para Tops CR, Búsqueda y Bóveda -->
+  <template id="tpl-track-row">
+    <li class="compact-track-row">
+      <span class="row-rank">1</span>
+      <img class="row-thumb" src="" alt="" width="52" height="52" loading="lazy" />
+      <div class="row-info">
+        <strong class="row-title"></strong>
+        <span class="row-artist"></span>
+      </div>
+      <span class="row-vibe-tag"></span>
+      <button type="button" class="icon-circle-btn row-play-btn" aria-label="Escuchar coro">
+        <svg width="16" height="16"><use href="#icon-play"></use></svg>
+      </button>
+    </li>
+  </template>
+
+  <!-- Plantilla 3: Chip de artista en Explorar -->
+  <template id="tpl-artist-chip">
+    <button type="button" class="artist-chip" role="listitem">
+      <img class="artist-avatar" src="" alt="" width="64" height="64" loading="lazy" />
+      <span class="artist-name"></span>
+    </button>
+  </template>
+
+  <!-- Plantilla 4: Tarjeta de Playlist en Mi Bóveda -->
+  <template id="tpl-playlist-card">
+    <article class="playlist-card">
+      <div class="playlist-cover-mosaic">
+        <svg width="28" height="28"><use href="#icon-disc"></use></svg>
+      </div>
+      <div class="playlist-card-meta">
+        <h3 class="pl-card-title"></h3>
+        <span class="pl-card-count">0 canciones</span>
+      </div>
+    </article>
+  </template>
+
+  <!-- Plantilla 5: Esqueleto de carga (Skeleton) -->
+  <template id="tpl-skeleton-row">
+    <li class="compact-track-row skeleton" aria-hidden="true">
+      <div class="skel-box skel-thumb"></div>
+      <div class="skel-lines">
+        <div class="skel-box skel-line-lg"></div>
+        <div class="skel-box skel-line-sm"></div>
+      </div>
+    </li>
+  </template>
+
+  <!-- =====================================================================
+       REGIONES GLOBALES DE FEEDBACK Y DUAL PLAYER POOL OCULTO
+       ===================================================================== -->
+
+  <!-- Toast flotante accesible -->
+  <div id="zumb-toast" class="zumb-toast" role="status" aria-live="polite"></div>
+
+  <!-- Pool de 2 reproductores ocultos para precarga sin latencia en iOS -->
+  <div id="yt-hidden-wrap" class="yt-hidden-wrap" aria-hidden="true">
+    <div id="yt-player"></div>
+    <div id="yt-player-preload"></div>
+  </div>
+
+  <!-- =====================================================================
+       DEPENDENCIAS EXTERNAS (SUPABASE UMD + CONTROLADOR PRINCIPAL ES MODULE)
+       ===================================================================== -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
