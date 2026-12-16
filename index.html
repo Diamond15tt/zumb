@@ -1,59 +1,70 @@
 <!DOCTYPE html>
 <html lang="es-CR" dir="ltr">
 <head>
+  <!-- 1. Codificación, viewport y seguridad -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://lfnyoodvxhtmrebpzbzn.supabase.co wss://lfnyoodvxhtmrebpzbzn.supabase.co; frame-src https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!-- Identidad y SEO -->
+  <!-- 2. Identidad y SEO -->
   <title>zumb. — Descubre música por vibra</title>
   <meta name="description" content="El feed vertical de coros urbanos en Costa Rica y Latinoamérica. Descubre palos en 30 segundos según tu frecuencia." />
-  <meta name="keywords" content="zumb, musica urbana, reggaeton, trap, costa rica, tops cr, descubrimiento musical, pwa" />
+  <meta name="application-name" content="zumb." />
   <meta name="author" content="Zumb Audio" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#070707" />
+  <!-- Al tener dominio, activá y cambiá TU-DOMINIO:
+  <link rel="canonical" href="https://TU-DOMINIO/" />
+  <meta property="og:url" content="https://TU-DOMINIO/" />
+  <meta property="og:image" content="https://TU-DOMINIO/og-image.png" />
+  <meta name="twitter:image" content="https://TU-DOMINIO/og-image.png" />
+  -->
 
-  <!-- Configuración Nativa iOS / Safari PWA -->
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="zumb." />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="mobile-web-app-capable" content="yes" />
-
-  <!-- Open Graph / Compartir en Redes -->
+  <!-- 3. Redes sociales -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="zumb." />
   <meta property="og:title" content="zumb. — Descubre música por vibra" />
   <meta property="og:description" content="Desliza coros de 30 segundos y calibra tu ADN musical." />
   <meta property="og:locale" content="es_CR" />
-
-  <!-- Twitter / X Cards -->
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo de zumb." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="zumb. — Descubre música por vibra" />
   <meta name="twitter:description" content="El feed vertical de coros urbanos." />
 
-  <!-- Manifiesto PWA y Apple Touch Icons -->
+  <!-- 4. PWA (Android, iOS, escritorio) -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="zumb." />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <!-- Preconexiones DNS de Baja Latencia (Supabase + YouTube IFrame Pool) -->
+  <!-- 5. Rendimiento -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://lfnyoodvxhtmrebpzbzn.supabase.co" crossorigin />
-  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
-  <link rel="preconnect" href="https://s.ytimg.com" crossorigin />
-  <link rel="preconnect" href="https://www.youtube.com" crossorigin />
-  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="preconnect" href="https://www.youtube.com" />
 
-  <!-- Tipografías y Hoja de Estilos Externa -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- 6. Estilos -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 7. Datos estructurados -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"zumb.","applicationCategory":"MusicApplication","operatingSystem":"Web","inLanguage":"es-CR","description":"Feed vertical para descubrir coros de música urbana.","offers":{"@type":"Offer","price":"0","priceCurrency":"CRC"}}
+  </script>
 </head>
 
 <body data-theme="oled-dark" data-platform="ios-pwa">
+  <noscript><p class="noscript">zumb. necesita JavaScript para reproducir música. Activalo y recargá la página.</p></noscript>
   <!-- Textura visual ambiental -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
@@ -340,7 +351,7 @@
         </div>
         <footer class="ob-footer">
           <button type="submit" id="btn-finish-onboarding" class="unlock-btn">
-            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-bolt"></use></svg>
             <span>Activar mi frecuencia</span>
           </button>
         </footer>
@@ -352,6 +363,7 @@
        VISTA 2: FEED VERTICAL PRINCIPAL (PARA TI / TOPS CR / CALLE NUEVA)
        ===================================================================== -->
   <main id="view-feed" class="view hidden" aria-label="Reproductor vertical de descubrimiento">
+    <h1 class="visually-hidden">Feed de coros</h1>
     <header class="top-bar">
       <span class="brand-mark">zumb.</span>
 
@@ -361,7 +373,7 @@
         <button id="tab-fresh" class="tab" type="button" role="tab" aria-selected="false" data-feed="fresh">Calle Nueva</button>
       </nav>
 
-      <button id="user-badge" class="user-pill" type="button" aria-haspopup="dialog" aria-controls="dialog-profile-dna">
+      <button id="user-badge" class="user-pill" type="button" aria-haspopup="dialog" aria-controls="dialog-profile-dna" aria-label="Tu perfil">
         <svg width="14" height="14" aria-hidden="true"><use href="#icon-user"></use></svg>
         <span id="user-badge-handle">@zumb</span>
       </button>
@@ -405,7 +417,7 @@
         <h1 id="explore-heading" class="view-title">Explorar</h1>
       </div>
       <button type="button" class="icon-circle-btn" data-open-dialog="dialog-profile-dna" aria-label="Ajustar algoritmo">
-        <svg width="20" height="20"><use href="#icon-sliders"></use></svg>
+        <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>
       </button>
     </header>
 
@@ -424,7 +436,7 @@
               autocomplete="off"
             />
             <button id="btn-clear-search" type="button" class="clear-search-btn hidden" aria-label="Limpiar búsqueda">
-              <svg width="16" height="16"><use href="#icon-close"></use></svg>
+              <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
             </button>
           </div>
           <datalist id="zumb-search-suggestions">
@@ -453,22 +465,22 @@
         </div>
         <div class="moods-grid">
           <button type="button" class="scenario-card" data-scenario="carro">
-            <svg width="22" height="22"><use href="#icon-bolt"></use></svg>
+            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-bolt"></use></svg>
             <strong>Modo Carro</strong>
             <span>Bajos pesados pa’ la pista</span>
           </button>
           <button type="button" class="scenario-card" data-scenario="previa">
-            <svg width="22" height="22"><use href="#icon-flame"></use></svg>
+            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-flame"></use></svg>
             <strong>La Previa</strong>
             <span>Perreo encendido sin pausa</span>
           </button>
           <button type="button" class="scenario-card" data-scenario="despecho">
-            <svg width="22" height="22"><use href="#icon-heart-filled"></use></svg>
+            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-heart-filled"></use></svg>
             <strong>Despecho Nocturno</strong>
             <span>Coros pa’ cantar a gritos</span>
           </button>
           <button type="button" class="scenario-card" data-scenario="playa">
-            <svg width="22" height="22"><use href="#icon-compass"></use></svg>
+            <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-compass"></use></svg>
             <strong>Caribe &amp; Playa</strong>
             <span>Afrobeat, dancehall y chill</span>
           </button>
@@ -481,7 +493,7 @@
           <h2 id="cr-radar-title">Lo que suena en CR hoy</h2>
           <span class="block-meta">En vivo</span>
         </div>
-        <div class="province-pills" role="tablist" aria-label="Filtrar por provincia de Costa Rica">
+        <div class="province-pills" role="group" aria-label="Filtrar por provincia de Costa Rica">
           <button type="button" class="province-pill active" data-province="all">Todo el país</button>
           <button type="button" class="province-pill" data-province="Limón">Limón</button>
           <button type="button" class="province-pill" data-province="San José">San José</button>
@@ -515,7 +527,7 @@
         <h1 id="battle-heading" class="view-title">Duelo de Coros</h1>
       </div>
       <div class="streak-badge" aria-label="Racha de duelos jugados">
-        <svg width="16" height="16"><use href="#icon-flame"></use></svg>
+        <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-flame"></use></svg>
         <span id="battle-streak-count">0</span>
       </div>
     </header>
@@ -533,9 +545,9 @@
         </div>
 
         <div class="battle-mystery-cover">
-          <img id="battle-img-a" src="" alt="Carátula revelada del Coro A" class="hidden" />
+          <img id="battle-img-a" alt="Carátula revelada del Coro A" class="hidden" />
           <div id="battle-mask-a" class="mystery-mask">
-            <svg width="32" height="32"><use href="#icon-disc"></use></svg>
+            <svg width="32" height="32" aria-hidden="true" focusable="false"><use href="#icon-disc"></use></svg>
             <span>Identidad oculta</span>
           </div>
         </div>
@@ -547,11 +559,11 @@
 
         <div class="battle-controls">
           <button id="btn-play-battle-a" type="button" class="battle-play-btn" data-slot="A">
-            <svg width="18" height="18"><use href="#icon-play"></use></svg>
+            <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
             <span>Escuchar Coro A</span>
           </button>
           <button id="btn-vote-battle-a" type="button" class="battle-vote-btn" data-slot="A">
-            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-bolt"></use></svg>
             <span>Gana el A</span>
           </button>
         </div>
@@ -569,9 +581,9 @@
         </div>
 
         <div class="battle-mystery-cover">
-          <img id="battle-img-b" src="" alt="Carátula revelada del Coro B" class="hidden" />
+          <img id="battle-img-b" alt="Carátula revelada del Coro B" class="hidden" />
           <div id="battle-mask-b" class="mystery-mask">
-            <svg width="32" height="32"><use href="#icon-disc"></use></svg>
+            <svg width="32" height="32" aria-hidden="true" focusable="false"><use href="#icon-disc"></use></svg>
             <span>Identidad oculta</span>
           </div>
         </div>
@@ -583,11 +595,11 @@
 
         <div class="battle-controls">
           <button id="btn-play-battle-b" type="button" class="battle-play-btn" data-slot="B">
-            <svg width="18" height="18"><use href="#icon-play"></use></svg>
+            <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
             <span>Escuchar Coro B</span>
           </button>
           <button id="btn-vote-battle-b" type="button" class="battle-vote-btn" data-slot="B">
-            <svg width="18" height="18"><use href="#icon-bolt"></use></svg>
+            <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-bolt"></use></svg>
             <span>Gana el B</span>
           </button>
         </div>
@@ -597,7 +609,7 @@
 
       <footer class="battle-footer">
         <button id="btn-next-battle" type="button" class="secondary-btn">
-          <svg width="18" height="18"><use href="#icon-shuffle"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-shuffle"></use></svg>
           <span>Siguiente duelo</span>
         </button>
       </footer>
@@ -614,7 +626,7 @@
         <h1 id="library-heading" class="view-title">Mi Bóveda</h1>
       </div>
       <button type="button" class="icon-circle-btn" data-open-dialog="dialog-playlist-creator" aria-label="Crear nueva playlist">
-        <svg width="20" height="20"><use href="#icon-plus"></use></svg>
+        <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
       </button>
     </header>
 
@@ -636,48 +648,48 @@
 
     <!-- Sub-pestañas de la bóveda -->
     <nav class="library-tabs" role="tablist" aria-label="Secciones de biblioteca">
-      <button type="button" class="lib-tab active" role="tab" aria-selected="true" data-lib-tab="saved">Guardados</button>
-      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="likes">Me gusta</button>
-      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="playlists">Playlists</button>
-      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="history">Historial</button>
+      <button type="button" class="lib-tab active" role="tab" aria-selected="true" data-lib-tab="saved" id="lib-tab-saved" aria-controls="lib-panel-saved">Guardados</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="likes" id="lib-tab-likes" aria-controls="lib-panel-likes">Me gusta</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="playlists" id="lib-tab-playlists" aria-controls="lib-panel-playlists">Playlists</button>
+      <button type="button" class="lib-tab" role="tab" aria-selected="false" data-lib-tab="history" id="lib-tab-history" aria-controls="lib-panel-history">Historial</button>
     </nav>
 
     <div class="view-scroll-body">
       <!-- Panel: Canciones Guardadas -->
-      <section id="lib-panel-saved" class="lib-panel" role="tabpanel">
+      <section id="lib-panel-saved" class="lib-panel" role="tabpanel" aria-labelledby="lib-tab-saved">
         <div class="panel-toolbar">
           <button id="btn-play-all-saved" type="button" class="pill-action-btn">
-            <svg width="16" height="16"><use href="#icon-play"></use></svg>
+            <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
             <span>Reproducir rotación</span>
           </button>
           <button id="btn-export-saved" type="button" class="pill-action-btn">
-            <svg width="16" height="16"><use href="#icon-share"></use></svg>
+            <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-share"></use></svg>
             <span>Compartir lista</span>
           </button>
         </div>
         <ul id="library-saved-list" class="track-list-stack"></ul>
         <div id="empty-saved-state" class="empty-state">
-          <svg width="40" height="40"><use href="#icon-disc"></use></svg>
+          <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#icon-disc"></use></svg>
           <h3>Tu bóveda está vacía</h3>
           <p>Toca el botón <strong>+</strong> en el feed para guardar los coros que no quieres perder.</p>
         </div>
       </section>
 
       <!-- Panel: Me gusta -->
-      <section id="lib-panel-likes" class="lib-panel hidden" role="tabpanel">
+      <section id="lib-panel-likes" class="lib-panel hidden" role="tabpanel" aria-labelledby="lib-tab-likes">
         <ul id="library-likes-list" class="track-list-stack"></ul>
         <div id="empty-likes-state" class="empty-state">
-          <svg width="40" height="40"><use href="#icon-heart-outline"></use></svg>
+          <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#icon-heart-outline"></use></svg>
           <h3>Aún sin likes</h3>
           <p>Dale doble toque a cualquier carátula en el feed para entrenar tu perfil.</p>
         </div>
       </section>
 
       <!-- Panel: Playlists -->
-      <section id="lib-panel-playlists" class="lib-panel hidden" role="tabpanel">
+      <section id="lib-panel-playlists" class="lib-panel hidden" role="tabpanel" aria-labelledby="lib-tab-playlists">
         <div id="library-playlists-grid" class="playlists-grid"></div>
         <div id="empty-playlists-state" class="empty-state">
-          <svg width="40" height="40"><use href="#icon-library"></use></svg>
+          <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#icon-library"></use></svg>
           <h3>Crea tu primera playlist</h3>
           <p>Agrupa tus descubrimientos por fiesta, carro o entrenamiento.</p>
           <button type="button" class="secondary-btn" data-open-dialog="dialog-playlist-creator">Nueva playlist</button>
@@ -685,11 +697,11 @@
       </section>
 
       <!-- Panel: Historial -->
-      <section id="lib-panel-history" class="lib-panel hidden" role="tabpanel">
+      <section id="lib-panel-history" class="lib-panel hidden" role="tabpanel" aria-labelledby="lib-tab-history">
         <div class="panel-toolbar">
           <span class="block-meta">Últimos 50 coros escuchados</span>
           <button id="btn-clear-history" type="button" class="pill-action-btn">
-            <svg width="16" height="16"><use href="#icon-trash"></use></svg>
+            <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-trash"></use></svg>
             <span>Limpiar</span>
           </button>
         </div>
@@ -703,19 +715,19 @@
        ===================================================================== -->
   <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navegación principal">
     <button type="button" class="nav-item active" data-nav-view="view-feed" aria-current="page">
-      <svg width="22" height="22"><use href="#icon-flame"></use></svg>
+      <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-flame"></use></svg>
       <span>Feed</span>
     </button>
     <button type="button" class="nav-item" data-nav-view="view-explore">
-      <svg width="22" height="22"><use href="#icon-compass"></use></svg>
+      <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-compass"></use></svg>
       <span>Explorar</span>
     </button>
     <button type="button" class="nav-item" data-nav-view="view-battle">
-      <svg width="22" height="22"><use href="#icon-swords"></use></svg>
+      <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-swords"></use></svg>
       <span>Duelo</span>
     </button>
     <button type="button" class="nav-item" data-nav-view="view-library">
-      <svg width="22" height="22"><use href="#icon-library"></use></svg>
+      <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-library"></use></svg>
       <span>Bóveda</span>
     </button>
   </nav>
@@ -727,22 +739,22 @@
     <div class="dialog-surface">
       <header class="dialog-topbar">
         <button type="button" class="icon-circle-btn" data-close-dialog="dialog-now-playing" aria-label="Minimizar reproductor">
-          <svg width="20" height="20"><use href="#icon-chevron-down"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg>
         </button>
         <div class="dialog-context-label">
           <span class="section-kicker">Sonando desde</span>
           <strong id="np-source-channel">Para ti</strong>
         </div>
         <button type="button" class="icon-circle-btn" data-open-dialog="dialog-share-card" aria-label="Compartir canción">
-          <svg width="20" height="20"><use href="#icon-share"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-share"></use></svg>
         </button>
       </header>
 
       <!-- Portada de alta resolución -->
       <figure class="np-artwork-frame">
-        <img id="np-artwork" src="" alt="Portada de la canción actual" width="320" height="320" />
+        <img id="np-artwork" alt="Portada de la canción actual" width="320" height="320" />
         <figcaption id="np-hook-window" class="hook-badge">
-          <svg width="14" height="14"><use href="#icon-bolt"></use></svg>
+          <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#icon-bolt"></use></svg>
           <span>Coro · 0:45 – 1:15</span>
         </figcaption>
       </figure>
@@ -755,10 +767,10 @@
         </div>
         <div class="np-quick-btns">
           <button id="np-btn-like" type="button" class="action-btn" aria-label="Me gusta">
-            <svg width="20" height="20"><use href="#icon-heart-outline"></use></svg>
+            <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-heart-outline"></use></svg>
           </button>
           <button id="np-btn-save" type="button" class="action-btn" aria-label="Guardar en bóveda">
-            <svg width="20" height="20"><use href="#icon-plus"></use></svg>
+            <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
           </button>
         </div>
       </section>
@@ -777,19 +789,19 @@
       <!-- Controles principales de transporte -->
       <section class="np-transport-controls" aria-label="Controles de reproducción">
         <button id="np-btn-loop-mode" type="button" class="icon-circle-btn active" aria-pressed="true" aria-label="Alternar bucle de coro">
-          <svg width="20" height="20"><use href="#icon-repeat"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-repeat"></use></svg>
         </button>
         <button id="np-btn-prev" type="button" class="icon-circle-btn" aria-label="Canción anterior">
-          <svg width="22" height="22"><use href="#icon-skip-prev"></use></svg>
+          <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-skip-prev"></use></svg>
         </button>
         <button id="np-btn-play-pause" type="button" class="np-main-play-btn" aria-label="Reproducir o pausar">
-          <svg width="26" height="26"><use href="#icon-pause"></use></svg>
+          <svg width="26" height="26" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
         </button>
         <button id="np-btn-next" type="button" class="icon-circle-btn" aria-label="Siguiente canción">
-          <svg width="22" height="22"><use href="#icon-skip-next"></use></svg>
+          <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-skip-next"></use></svg>
         </button>
         <button id="np-btn-mute" type="button" class="icon-circle-btn" aria-label="Silenciar sonido">
-          <svg width="20" height="20"><use href="#icon-volume-on"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-volume-on"></use></svg>
         </button>
       </section>
 
@@ -797,7 +809,7 @@
       <section class="np-lyrics-card" aria-labelledby="np-lyrics-heading">
         <header class="block-header">
           <h3 id="np-lyrics-heading">
-            <svg width="16" height="16"><use href="#icon-lyrics"></use></svg>
+            <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-lyrics"></use></svg>
             <span>Letra del coro</span>
           </h3>
           <span class="block-meta">Sincronizada</span>
@@ -835,7 +847,7 @@
       <!-- Enlaces externos a plataformas completas -->
       <footer class="np-external-links">
         <a id="np-link-ytmusic" href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="secondary-btn">
-          <svg width="16" height="16"><use href="#icon-external"></use></svg>
+          <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
           <span>Abrir completa en YouTube Music</span>
         </a>
       </footer>
@@ -853,7 +865,7 @@
           <h2 id="dna-dialog-title" class="sheet-title">@zumb</h2>
         </div>
         <button type="button" class="icon-circle-btn" data-close-dialog="dialog-profile-dna" aria-label="Cerrar perfil">
-          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
       </header>
 
@@ -911,16 +923,17 @@
 
       <!-- Acciones de cuenta, algoritmo y caché local (IndexedDB) -->
       <footer class="sheet-actions">
+        <button id="btn-install-app" type="button" class="unlock-btn hidden">Instalar zumb.</button>
         <button id="btn-recalibrate" type="button" class="secondary-btn">
-          <svg width="18" height="18"><use href="#icon-sliders"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>
           <span>Recalibrar encuesta de 4 pasos</span>
         </button>
         <button id="btn-clear-local-cache" type="button" class="secondary-btn">
-          <svg width="18" height="18"><use href="#icon-trash"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-trash"></use></svg>
           <span>Limpiar caché local (IndexedDB)</span>
         </button>
         <button type="button" class="secondary-btn" data-open-dialog="dialog-auth-link">
-          <svg width="18" height="18"><use href="#icon-sparkles"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg>
           <span>Respaldar cuenta (Spotify / Apple)</span>
         </button>
       </footer>
@@ -938,7 +951,7 @@
           <h2 id="share-dialog-title" class="sheet-title">Compartir Vibra</h2>
         </div>
         <button type="button" class="icon-circle-btn" data-close-dialog="dialog-share-card" aria-label="Cerrar ventana de compartir">
-          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
       </header>
 
@@ -950,7 +963,7 @@
         </header>
 
         <figure class="story-card-art">
-          <img id="share-card-img" src="" alt="Carátula para compartir" width="240" height="240" />
+          <img id="share-card-img" alt="Carátula para compartir" width="240" height="240" />
         </figure>
 
         <div class="story-card-info">
@@ -966,18 +979,18 @@
 
       <!-- Selector de acabado visual de la tarjeta -->
       <div class="skin-selector" role="radiogroup" aria-label="Estilo de tarjeta">
-        <button type="button" class="mood-chip active" data-skin="oled">OLED Dark</button>
-        <button type="button" class="mood-chip" data-skin="fire">Fuego Rojo</button>
-        <button type="button" class="mood-chip" data-skin="caribe">Caribe Sol</button>
+        <button type="button" class="mood-chip active" data-skin="oled">Negro</button>
+        <button type="button" class="mood-chip" data-skin="fire">Grafito</button>
+        <button type="button" class="mood-chip" data-skin="caribe">Humo</button>
       </div>
 
       <footer class="sheet-actions">
         <button id="btn-native-share" type="button" class="unlock-btn">
-          <svg width="18" height="18"><use href="#icon-share"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-share"></use></svg>
           <span>Enviar por WhatsApp / Stories</span>
         </button>
         <button id="btn-copy-track-link" type="button" class="secondary-btn">
-          <svg width="18" height="18"><use href="#icon-download"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg>
           <span>Copiar enlace directo</span>
         </button>
       </footer>
@@ -995,7 +1008,7 @@
           <h2 id="pl-creator-title" class="sheet-title">Nueva Playlist</h2>
         </div>
         <button type="button" class="icon-circle-btn" data-close-dialog="dialog-playlist-creator" aria-label="Cerrar creador">
-          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
       </header>
 
@@ -1023,7 +1036,7 @@
         </div>
 
         <button type="submit" class="unlock-btn">
-          <svg width="18" height="18"><use href="#icon-plus"></use></svg>
+          <svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
           <span>Crear playlist</span>
         </button>
       </form>
@@ -1041,7 +1054,7 @@
           <h2 id="auth-link-title" class="sheet-title">Guarda tu progreso</h2>
         </div>
         <button type="button" class="icon-circle-btn" data-close-dialog="dialog-auth-link" aria-label="Cerrar">
-          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
         </button>
       </header>
 
@@ -1068,14 +1081,14 @@
   <template id="tpl-feed-slide">
     <article class="track-slide">
       <div class="artwork-stage" role="button" tabindex="0" aria-label="Tocar para pausar o doble toque para dar me gusta">
-        <img class="slide-cover-img" src="" alt="" loading="lazy" />
+        <img class="slide-cover-img" alt="" loading="lazy" />
         <div class="pause-indicator" aria-hidden="true">
-          <svg width="36" height="36"><use href="#icon-pause"></use></svg>
+          <svg width="36" height="36" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
         </div>
       </div>
 
       <div class="double-tap-heart" aria-hidden="true">
-        <svg width="76" height="76"><use href="#icon-heart-filled"></use></svg>
+        <svg width="76" height="76" aria-hidden="true" focusable="false"><use href="#icon-heart-filled"></use></svg>
       </div>
 
       <div class="track-meta">
@@ -1092,16 +1105,16 @@
 
       <div class="side-actions">
         <button type="button" class="action-btn btn-like" aria-label="Me gusta">
-          <svg width="22" height="22"><use href="#icon-heart-filled"></use></svg>
+          <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-heart-filled"></use></svg>
         </button>
         <button type="button" class="action-btn btn-save" aria-label="Guardar en bóveda">
-          <svg width="22" height="22"><use href="#icon-plus"></use></svg>
+          <svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>
         </button>
         <button type="button" class="action-btn btn-share-slide" aria-label="Compartir canción">
-          <svg width="20" height="20"><use href="#icon-share"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-share"></use></svg>
         </button>
         <button type="button" class="action-btn btn-full" aria-label="Escuchar canción completa">
-          <svg width="20" height="20"><use href="#icon-external"></use></svg>
+          <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg>
         </button>
       </div>
     </article>
@@ -1111,14 +1124,14 @@
   <template id="tpl-track-row">
     <li class="compact-track-row">
       <span class="row-rank">1</span>
-      <img class="row-thumb" src="" alt="" width="52" height="52" loading="lazy" />
+      <img class="row-thumb" alt="" width="52" height="52" loading="lazy" />
       <div class="row-info">
         <strong class="row-title"></strong>
         <span class="row-artist"></span>
       </div>
       <span class="row-vibe-tag"></span>
       <button type="button" class="icon-circle-btn row-play-btn" aria-label="Escuchar coro">
-        <svg width="16" height="16"><use href="#icon-play"></use></svg>
+        <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
       </button>
     </li>
   </template>
@@ -1126,7 +1139,7 @@
   <!-- Plantilla 3: Chip de artista en Explorar -->
   <template id="tpl-artist-chip">
     <button type="button" class="artist-chip" role="listitem">
-      <img class="artist-avatar" src="" alt="" width="64" height="64" loading="lazy" />
+      <img class="artist-avatar" alt="" width="64" height="64" loading="lazy" />
       <span class="artist-name"></span>
     </button>
   </template>
@@ -1135,7 +1148,7 @@
   <template id="tpl-playlist-card">
     <article class="playlist-card">
       <div class="playlist-cover-mosaic">
-        <svg width="28" height="28"><use href="#icon-disc"></use></svg>
+        <svg width="28" height="28" aria-hidden="true" focusable="false"><use href="#icon-disc"></use></svg>
       </div>
       <div class="playlist-card-meta">
         <h3 class="pl-card-title"></h3>
@@ -1173,5 +1186,6 @@
        ===================================================================== -->
   <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script src="js/pwa.js" defer></script>
 </body>
 </html>
