@@ -1990,7 +1990,7 @@ meter::-webkit-meter-optimum-value {
   color: var(--text-primary);
   padding: 9px 18px;
   border-radius: 99px;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
